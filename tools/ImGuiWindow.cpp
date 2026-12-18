@@ -128,7 +128,8 @@ namespace ImGui
             if (mStatusProgressFraction >= 0)
             {
                 SameLine();
-                ProgressBar(mStatusProgressFraction, ImVec2(MIN(GetContentRegionAvail().x - 50, 200), 0), "");
+                // height 0 would use FontSize+FramePadding*2 and stretch the status bar
+                ProgressBar(mStatusProgressFraction, ImVec2(MIN(GetContentRegionAvail().x - 50, 200), GetTextLineHeight()), "");
             }
             if (0 != mStatusStringColor)
                 PopStyleColor();
